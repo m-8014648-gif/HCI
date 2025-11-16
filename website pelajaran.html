@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teras Utama Interaksi Manusia Komputer (HCI)</title>
+    <!-- Memuatkan Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Tetapan Font dan Warna Utama */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Latar belakang kelabu lembut */
+        }
+        /* Style untuk Kad Kandungan */
+        .content-card {
+            box-shadow: 0 5px 15px -3px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease-in-out;
+            border-left: 5px solid transparent; /* Default transparent */
+        }
+        .content-card:hover {
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.15);
+        }
+        /* Style untuk Tab Aktif */
+        .tab-active {
+            border-bottom: 4px solid #10b981; /* Teal */
+            color: #10b981;
+            font-weight: 700;
+            background-color: #ffffff;
+        }
+        /* Style untuk Kontainer Isi Tab */
+        .tab-content-container {
+            min-height: 400px; /* Memastikan ruang kandungan yang mencukupi */
+        }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- HEADER / HERO SECTION -->
+        <header class="text-center mb-10 p-8 rounded-2xl bg-indigo-700 text-white shadow-2xl">
+            <h1 class="text-4xl md:text-5xl font-black mb-3 tracking-tight">KULIAH: TIGA TERAS UTAMA HCI</h1>
+            <p class="text-lg italic font-light opacity-90">Organisasi Topik untuk Kefahaman yang Lebih Mendalam</p>
+            <div class="mt-4 text-sm font-medium bg-indigo-900 inline-block px-4 py-1 rounded-full">
+                Edisi Dipertingkatkan: Visual & Rapi
+            </div>
+        </header>
+        
+        <!-- GEMINI FEATURE SECTION (Diperkemas) -->
+        <div class="content-card bg-green-50 p-6 rounded-xl border-green-400 border-2 mb-8 transition-shadow duration-300">
+            <h2 class="text-2xl font-bold text-green-800 mb-4 flex items-center">
+                <svg class="w-7 h-7 mr-3 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.003 2.003A5.003 5.003 0 0115 13a5.003 5.003 0 01-1.006 3.006l-2.003 2.003M15 15l2.003 2.003A5.003 5.003 0 0015 21v-4"></path></svg>
+                ✨ PENGOPTIMUMAN PEMBELAJARAN: Gemini AI
+            </h2>
+            <p class="text-green-700 mb-4 text-sm">Gunakan alat ini untuk mendapatkan penjelasan segera mengenai mana-mana istilah HCI dalam Bahasa Melayu.</p>
+            
+            <div class="flex flex-col md:flex-row space-y-3 md:space-y-0 md:space-x-3">
+                <input type="text" id="conceptInput" placeholder="Contoh: Manipulasi Langsung, MVC, Kebolehpelajaran..." class="flex-grow p-3 border border-green-300 rounded-lg focus:ring-green-500 focus:border-green-500 text-gray-800">
+                <button id="generateButton" onclick="generateExplanation()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 ease-in-out shadow-md disabled:bg-gray-400">
+                    Terangkan Konsep
+                </button>
+            </div>
+
+            <!-- Output Area -->
+            <div id="explanationOutput" class="mt-4 p-4 bg-white border border-green-200 rounded-lg min-h-[50px] text-gray-700 italic text-sm">
+                Keputusan akan dipaparkan di sini.
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="mt-4 hidden text-green-600 font-semibold flex items-center text-sm">
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Gemini AI sedang berfikir...
+            </div>
+        </div>
+        
+        <!-- TABS FOR HCI PILLARS -->
+        <div class="bg-white p-4 rounded-xl shadow-lg">
+            <div class="flex border-b border-gray-200 overflow-x-auto">
+                <button class="py-3 px-6 text-gray-600 hover:text-indigo-700 transition duration-150 tab-active" onclick="switchTab('tab1', this)">
+                    <span class="hidden sm:inline">TERAS 1:</span> PENGGUNA (Manusia)
+                </button>
+                <button class="py-3 px-6 text-gray-600 hover:text-indigo-700 transition duration-150" onclick="switchTab('tab2', this)">
+                    <span class="hidden sm:inline">TERAS 2:</span> INTERAKSI (Gaya & Teknik)
+                </button>
+                <button class="py-3 px-6 text-gray-600 hover:text-indigo-700 transition duration-150" onclick="switchTab('tab3', this)">
+                    <span class="hidden sm:inline">TERAS 3:</span> SISTEM & EVOLUSI (Teknologi & Proses)
+                </button>
+            </div>
+
+            <div id="tab-content" class="p-4 tab-content-container">
+                
+                <!-- TAB 1: PENGGUNA (Manusia) -->
+                <div id="tab1" class="tab-pane grid md:grid-cols-2 gap-6">
+                    
+                    <!-- KAD: Definisi HCI (1.1) -->
+                    <div class="content-card p-6 rounded-xl bg-white border-l-4 border-indigo-500 hover:border-indigo-700">
+                        <div class="flex items-center mb-4">
+                            <svg class="w-8 h-8 text-indigo-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H9a1 1 0 01-1-1v-1a5 5 0 0110 0v1a1 1 0 01-1 1zm0 0l-2.22-2.22a4 4 0 00-5.56 0L9 21"></path></svg>
+                            <h3 class="font-bold text-xl text-indigo-800">1.1 Takrifan & Tiga Elemen Utama</h3>
+                        </div>
+                        <p class="text-gray-700 leading-relaxed text-sm mb-3">
+                            Interaksi Manusia Komputer (HCI) ialah bidang yang mengkaji bagaimana kita (manusia) merekabentuk dan menggunakan teknologi (komputer). 
+                            Tujuan utama HCI adalah untuk memastikan sistem yang dibina bukan sahaja berfungsi, tetapi juga **mudah, cekap, dan menyeronokkan** untuk digunakan oleh semua orang. Ia adalah jambatan antara keperluan manusia dengan kemampuan teknologi. 
+                        </p>
+                        <p class="font-semibold text-gray-700 text-sm">Tiga elemen yang sentiasa terlibat dalam setiap interaksi ialah:</p>
+                        <ul class="list-disc ml-6 mt-2 text-gray-600 text-sm space-y-1">
+                            <li>**Manusia (User):** Merujuk kepada pengguna. Kita perlu faham bagaimana mereka berfikir (kognitif) dan bergerak (fizikal) untuk merancang antaramuka yang sesuai.</li>
+                            <li>**Komputer (System):** Merujuk kepada teknologi yang digunakan, termasuk perkakasan, perisian, dan persekitaran digital.</li>
+                            <li>**Interaksi (Interaction):** Ini adalah proses komunikasi dua hala; bagaimana manusia memberi arahan kepada komputer dan bagaimana komputer memberi maklum balas.</li>
+                        </ul>
+                    </div>
+
+                    <!-- KAD: Matlamat Utama HCI (Usability Goals) (1.2) -->
+                    <div class="content-card p-6 rounded-xl bg-white border-l-4 border-teal-500 hover:border-teal-700">
+                        <div class="flex items-center mb-4">
+                            <svg class="w-8 h-8 text-teal-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.192-2.058-.512-3.033z"></path></svg>
+                            <h3 class="font-bold text-xl text-teal-800">1.2 Matlamat Kebolehgunaan (*Usability Goals*)</h3>
+                        </div>
+                        <p class="text-gray-700 leading-relaxed text-sm mb-3">
+                            Matlamat Kebolehgunaan (Usability) adalah standard emas HCI. Ia adalah kriteria yang digunakan untuk mengukur sejauh mana sistem itu **berkualiti dan mudah digunakan**. Jika sistem tidak mencapai matlamat ini, pengguna akan kecewa, membuat kesilapan, dan mungkin berhenti menggunakannya.
+                        </p>
+                        <ul class="list-disc ml-6 mt-2 text-gray-600 text-sm space-y-1">
+                            <li>**Learnability:** Sejauh mana mudahnya pengguna *kali pertama* dapat belajar dan mula menggunakan sistem dengan berkesan.</li>
+                            <li>**Efficiency:** Berapa cepat dan lancar pengguna *berpengalaman* dapat melaksanakan tugas mereka tanpa halangan.</li>
+                            <li>**Memorability:** Sejauh mana mudahnya pengguna kembali menggunakan sistem selepas *beberapa lama* tanpa perlu belajar semula.</li>
+                            <li>**Error Prevention:** Reka bentuk sistem yang meminimakan peluang pengguna membuat kesilapan, atau membantu mereka pulih dengan mudah daripada ralat.</li>
+                            <li>**Satisfaction:** Tahap keseronokan, kepuasan, dan pandangan positif pengguna terhadap pengalaman menggunakan sistem tersebut.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- TAB 2: INTERAKSI (Gaya & Teknik) -->
+                <div id="tab2" class="tab-pane hidden grid md:grid-cols-2 gap-6">
+                    
+                    <!-- KAD: Teknik Interaksi (Input Methods) (1.3) -->
+                    <div class="content-card p-6 rounded-xl bg-white border-l-4 border-orange-500 hover:border-orange-700">
+                        <div class="flex items-center mb-4">
+                            <svg class="w-8 h-8 text-orange-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                            <h3 class="font-bold text-xl text-orange-800">1.3 Teknik Interaksi (*Input Methods*)</h3>
+                        </div>
+                        <p class="text-gray-700 leading-relaxed text-sm mb-3">
+                            Teknik Interaksi merujuk kepada **alat fizikal dan cara** kita berkomunikasi dengan komputer. Ini adalah cara input maklumat dari manusia kepada mesin. Pilihan teknik yang salah boleh menyebabkan ketidakselesaan atau ralat yang serius.
+                        </p>
+                        <ul class="list-disc ml-6 mt-2 text-gray-600 text-sm space-y-1">
+                            <li>**Input Langsung:** Teknik tradisional yang memerlukan sentuhan fizikal dan ketepatan, seperti menaip pada papan kekunci atau klik butang dengan tetikus.</li>
+                            <li>**Input Alternatif:** Teknik moden yang membolehkan interaksi yang lebih semula jadi. Contoh termasuk Suara (*Voice Commands* - "Hey Google"), Pengecaman Tulisan Tangan (pada tablet), dan Pengesan Gerakan (*Motion Sensors* - seperti dalam permainan konsol).</li>
+                        </ul>
+                    </div>
+
+                    <!-- KAD: Gaya Interaksi (Interaction Styles) (1.4) -->
+                    <div class="content-card p-6 rounded-xl bg-white border-l-4 border-yellow-500 hover:border-yellow-700">
+                        <div class="flex items-center mb-4">
+                            <svg class="w-8 h-8 text-yellow-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h10M7 16h10M6 16v-2.5m0 0V8m0 0h12v8H6z"></path></svg>
+                            <h3 class="font-bold text-xl text-yellow-800">1.4 Gaya Interaksi (*Interaction Styles*)</h3>
+                        </div>
+                        <p class="text-gray-700 leading-relaxed text-sm mb-3">
+                            Gaya Interaksi adalah **struktur perbualan** atau dialog antara pengguna dan sistem. Reka bentuk gaya yang betul bergantung pada jenis pengguna (pakar atau pemula) dan tugas yang akan dilaksanakan.
+                        </p>
+                        <ul class="list-disc ml-6 mt-2 text-gray-600 text-sm space-y-1">
+                            <li>**CLI (Command Line Interface):** Pengguna menaip arahan (*command*) berasaskan teks. Ia sangat pantas dan berkuasa untuk pengguna pakar, tetapi sukar untuk pemula.</li>
+                            <li>**Menu-driven/Borong (Form-filling):** Pengguna hanya perlu memilih daripada pilihan yang telah disediakan (e.g., menu di ATM atau mengisi borang dalam talian). Ini sangat mudah untuk pemula.</li>
+                            <li>**Manipulasi Langsung (Direct Manipulation):** Pengguna berinteraksi dengan objek visual secara langsung di skrin (e.g., *drag and drop* fail, mengubah saiz tingkap). Ia memberi rasa kawalan yang tinggi dan segera.</li>
+                            <li>**Bahasa Asli (Natural Language):** Interaksi dilakukan menggunakan ayat biasa (e.g., bertanya soalan kepada *chatbot* atau Siri/Google Assistant). Ini adalah yang paling intuitif bagi manusia.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- TAB 3: SISTEM & EVOLUSI (Teknologi & Proses) -->
+                <div id="tab3" class="tab-pane hidden space-y-6">
+                    
+                    <!-- KAD: Paradigma dan Sejarah (1.5) -->
+                    <div class="content-card p-6 rounded-xl bg-white border-l-4 border-purple-500 hover:border-purple-700">
+                        <div class="flex items-center mb-4">
+                            <svg class="w-8 h-8 text-purple-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c1.657 0 3 .895 3 2s-1.343 2-3 2v5l-2-2-2 2v-5c-1.657 0-3-.895-3-2s1.343-2 3-2z"></path></svg>
+                            <h3 class="font-bold text-xl text-purple-800">1.5 Paradigma & Evolusi Sejarah</h3>
+                        </div>
+                        <p class="text-gray-700 leading-relaxed text-sm mb-2">
+                            **Paradigma** adalah satu set idea asas atau model konseptual yang menentukan cara kita berinteraksi dengan komputer pada era tertentu. Contohnya, pergerakan daripada menggunakan arahan teks (seperti CLI) kepada menggunakan ikon dan tingkap yang boleh diklik (Desktop GUI).
+                        </p>
+                        <p class="text-gray-700 leading-relaxed text-sm">
+                            HCI sentiasa berkembang. Penyelidikan kini bergerak melangkaui skrin tradisional. Arah evolusi semasa termasuk: **Pengkomputeran Afektif** (komputer memahami emosi kita), **AR/VR** (mencipta pengalaman imersif), dan **Ubiquitous Computing (Ubicomp)**, di mana teknologi disepadukan ke dalam persekitaran kita, membuatkan interaksi menjadi 'tidak kelihatan' (cth: *smart home*).
+                        </p>
+                    </div>
+
+                    <!-- Sub-Topik 1.6: Proses Pembangunan Antaramuka -->
+                    <h4 class="text-2xl font-bold text-gray-700 mt-8 mb-4 border-b pb-2">1.6: Proses Reka Bentuk & Seni Bina Antaramuka</h4>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        
+                        <!-- KAD: Asas Prototaip (1.6.1) -->
+                        <div class="content-card p-6 rounded-xl bg-white border-l-4 border-pink-500 hover:border-pink-700">
+                            <div class="flex items-center mb-4">
+                                <svg class="w-8 h-8 text-pink-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 21h.01M16 21H8a2 2 0 01-2-2V5a2 2 0 012-2h8a2 2 0 012 2v14a2 2 0 01-2 2z"></path></svg>
+                                <h3 class="font-bold text-xl text-pink-800">1.6.1 Asas Prototaip</h3>
+                            </div>
+                            <p class="text-gray-700 leading-relaxed text-sm mb-3">
+                                **Prototaip** adalah versi awal, model, atau simulasi produk anda. Tujuannya adalah untuk **menguji idea dan mendapatkan maklum balas pantas** sebelum membina produk penuh. Ini menjimatkan masa dan kos.
+                            </p>
+                            <p class="font-semibold text-gray-700 text-sm">Terdapat dua jenis utama:</p>
+                            <ul class="list-disc ml-6 mt-2 text-gray-600 text-sm space-y-1">
+                                <li>**Fideliti Rendah (Low Fidelity):** Sangat ringkas, seperti lakaran kasar di atas kertas. Cepat dibuat, sangat murah, dan bagus untuk menguji konsep asas.</li>
+                                <li>**Fideliti Tinggi (High Fidelity):** Lebih terperinci, biasanya model interaktif digital yang menyerupai rupa dan rasa produk akhir. Sesuai untuk menguji interaksi yang kompleks.</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- KAD: Corak Seni Bina (1.6.2) -->
+                        <div class="content-card p-6 rounded-xl bg-white border-l-4 border-cyan-500 hover:border-cyan-700">
+                            <div class="flex items-center mb-4">
+                                <svg class="w-8 h-8 text-cyan-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10h16V7M4 7a2 2 0 012-2h12a2 2 0 012 2M4 7a2 2 0 00-2 2v8a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2"></path></svg>
+                            <h3 class="font-bold text-xl text-cyan-800">1.6.2 Corak Seni Bina (MVC/MVP)</h3>
+                            </div>
+                            <p class="text-gray-700 leading-relaxed text-sm mb-3">
+                                Corak Seni Bina (Architectural Patterns) adalah pelan tindakan untuk menstrukturkan kod perisian. Ia penting untuk memisahkan setiap bahagian sistem (**separation of concerns**) supaya kod lebih mudah diurus, diuji, dan dikemas kini.
+                            </p>
+                            <ul class="list-disc ml-6 mt-2 text-gray-600 text-sm space-y-1">
+                                <li>**MVC (Model-View-Controller):** Model popular: **Model** (menguruskan data), **View** (apa yang pengguna lihat di skrin), dan **Controller** (logik yang mengendalikan input pengguna dan mengemas kini Model/View).</li>
+                                <li>**MVP (Model-View-Presenter):** Mirip dengan MVC, tetapi ia menjadikan View lebih pasif, di mana logik interaksi diletakkan di dalam Presenter. Ini meningkatkan kebolehtestiran (*testability*).</li>
+                            </ul>
+                        </div>
+
+                        <!-- KAD: Mockup & Wireframe (1.6.3) -->
+                        <div class="content-card p-6 rounded-xl bg-white border-l-4 border-amber-500 hover:border-amber-700">
+                            <div class="flex items-center mb-4">
+                                <svg class="w-8 h-8 text-amber-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
+                                <h3 class="font-bold text-xl text-amber-800">1.6.3 Mockup & Wireframe</h3>
+                            </div>
+                            <p class="text-gray-700 leading-relaxed text-sm mb-3">
+                                Ini adalah dua alat visual asas yang digunakan pada peringkat awal reka bentuk untuk merancang antaramuka dengan berkesan sebelum coding bermula.
+                            </p>
+                            <ul class="list-disc ml-6 mt-2 text-gray-600 text-sm space-y-1">
+                                <li>**Wireframe:** Ibarat rangka sebuah bangunan. Ia adalah **lakaran kerangka asas** yang fokus kepada struktur, susun atur, navigasi, dan penempatan elemen (butang, teks, gambar). Ia tidak mempunyai warna atau reka bentuk visual.</li>
+                                <li>**Mockup:** Ibarat wajah atau kulit bangunan. Ia adalah **gambarajah statik** yang menunjukkan rupa dan estetika produk akhir, termasuk warna, fon, imej, dan logo. Ia menunjukkan reka bentuk visual produk.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer class="text-center mt-16 pt-8 border-t-2 border-indigo-200">
+            <p class="text-md text-gray-600 font-medium">© 2025. Bahan Pembelajaran HCI untuk Pelajar Diploma.</p>
+            <p class="text-sm text-gray-500 mt-1">Sila gunakan Gemini AI di atas untuk soalan lanjut mengenai mana-mana konsep.</p>
+        </footer>
+    </div>
+
+    <!-- JAVASCRIPT untuk fungsi Tab Switch dan Gemini API -->
+    <script>
+        // Fungsi untuk menukar kandungan tab
+        function switchTab(tabId, element) {
+            // Sembunyikan semua tab
+            document.querySelectorAll('.tab-pane').forEach(pane => {
+                pane.classList.add('hidden');
+            });
+
+            // Buang kelas aktif dari semua butang
+            document.querySelectorAll('.border-b button').forEach(button => {
+                button.classList.remove('tab-active');
+            });
+
+            // Tunjukkan tab yang dipilih
+            document.getElementById(tabId).classList.remove('hidden');
+
+            // Tetapkan kelas aktif pada butang yang diklik
+            element.classList.add('tab-active');
+        }
+
+        // --- GEMINI API INTEGRATION (Dikekalkan) ---
+        const apiKey = "AIzaSyCVuwypEmXulajSYE4K_rbKEVHPyLm7hxA"; 
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+        // Fungsi untuk Exponential Backoff (Mengendalikan Ralat Sambungan)
+        async function fetchWithRetry(url, options, maxRetries = 5) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status !== 429 && response.ok) {
+                        return response;
+                    }
+                    if (response.status === 429) {
+                        const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        continue;
+                    }
+                    // Untuk ralat bukan 429, throw
+                    throw new Error(`API returned status code ${response.status}`);
+                } catch (error) {
+                    if (i === maxRetries - 1) throw error;
+                    console.error("Fetch attempt failed, retrying...", error);
+                }
+            }
+        }
+
+        async function generateExplanation() {
+            const input = document.getElementById('conceptInput').value.trim();
+            const outputDiv = document.getElementById('explanationOutput');
+            const loadingDiv = document.getElementById('loadingIndicator');
+            const button = document.getElementById('generateButton');
+
+            if (!input) {
+                outputDiv.innerHTML = '<span class="text-red-500 font-semibold">Sila masukkan istilah HCI untuk diterangkan.</span>';
+                return;
+            }
+
+            // Maklum Balas UI
+            button.disabled = true;
+            loadingDiv.classList.remove('hidden');
+            outputDiv.innerHTML = 'Menganalisis konsep...';
+
+            // System Instruction untuk memandu gaya jawapan AI
+            const systemPrompt = "Anda adalah pakar Interaksi Manusia Komputer (HCI) yang ramah, berpengetahuan, dan menyokong pelajar diploma. Tugas anda adalah untuk menerangkan konsep HCI yang diberikan dalam satu perenggan yang ringkas, tepat, dan mudah difahami dalam Bahasa Melayu. Fokus pada relevansi konsep tersebut kepada pembangunan perisian atau reka bentuk antaramuka.";
+            const userQuery = `Terangkan konsep: ${input}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+                // Menggunakan Google Search untuk mendapatkan konteks terkini atau definisi yang tepat
+                tools: [{ "google_search": {} }], 
+            };
+
+            try {
+                const response = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                
+                let generatedText = "Maaf, jawapan tidak dapat dijana. Sila cuba lagi.";
+                
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    generatedText = candidate.content.parts[0].text;
+                }
+                
+                // Kemas Kini UI dengan Hasil
+                outputDiv.innerHTML = `<h4 class="font-bold text-lg text-indigo-700 mb-2">${input} (Penjelasan AI):</h4> ${generatedText}`;
+
+            } catch (error) {
+                console.error("Gemini API Error:", error);
+                outputDiv.innerHTML = '<span class="text-red-500 font-semibold">Ralat sambungan API. Sila semak konsol untuk butiran.</span>';
+            } finally {
+                // Pulihkan Keadaan UI
+                button.disabled = false;
+                loadingDiv.classList.add('hidden');
+            }
+        }
+        
+        // Tetapkan tab pertama sebagai aktif apabila dimuat
+        window.onload = function() {
+            switchTab('tab1', document.querySelector('.border-b button:nth-child(1)'));
+        };
+
+    </script>
+</body>
+</html>
